@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - The Olive Nest</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+<div class="login-container">
+    <p>Please enter your details</p>
+    <h1>Welcome back</h1>
+
+    <form>
+        <input type="email" placeholder="Email address" required>
+        <input type="password" placeholder="Password" required>
+
+        <div class="options">
+            <label><input type="checkbox"> Remember for 30 days</label>
+            <a href="#">Forgot password</a>
+        </div>
+
+        <button type="submit">Sign in</button>
+    </form>
+
+    <!-- Google Login Button -->
+    <div id="g_id_onload"
+        data-client_id="YOUR_GOOGLE_CLIENT_ID"
+        data-context="signin"
+        data-ux_mode="popup"
+        data-callback="handleCredentialResponse">
+    </div>
+
+    <div class="g_id_signin"></div>
+
+    <p>Don't have an account? <a href="#">Sign up</a></p>
+</div>
+
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+
+<script>
+function handleCredentialResponse(response) {
+    console.log("Encoded JWT ID token: " + response.credential);
+    alert("Google login successful!");
+}
+</script>
+
+</body>
+</html>

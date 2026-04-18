@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Menu</title>
+
+<style>
+
+body{
+font-family:Arial;
+background-color:#f5efe6;
+text-align:center;
+overflow:hidden;
+}
+
+/* ✨ GLOW BACKGROUND */
+.cursor-glow{
+position:fixed;
+width:300px;
+height:300px;
+background:radial-gradient(circle, rgba(255,140,0,0.25), transparent);
+border-radius:50%;
+pointer-events:none;
+transform:translate(-50%, -50%);
+z-index:0;
+}
+
+/* Keep content above glow */
+body > *{
+position:relative;
+z-index:1;
+}
+
+h1{
+margin-top:40px;
+font-size:40px;
+}
+
+.menu-container{
+display:flex;
+justify-content:center;
+gap:40px;
+margin-top:40px;
+}
+
+.menu-card{
+width:220px;
+transition:0.3s;
+}
+
+.menu-card img{
+width:220px;
+height:220px;
+border-radius:20px;
+object-fit:cover;
+transition:0.3s;
+}
+
+.menu-card h3{
+margin-top:10px;
+}
+
+/* 🍔 CARD HOVER EFFECT */
+.menu-card:hover{
+transform:translateY(-10px) scale(1.05);
+}
+
+/* 🍕 IMAGE ZOOM */
+.menu-card:hover img{
+transform:scale(1.1);
+}
+
+button{
+background:orange;
+border:none;
+padding:10px 25px;
+border-radius:25px;
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+/* 🔥 BUTTON GLOW */
+button:hover{
+background:darkorange;
+box-shadow:0 0 15px rgba(255,140,0,0.7);
+transform:scale(1.1);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ✨ Glow Element -->
+<div class="cursor-glow"></div>
+
+<h1>View Our Menu</h1>
+
+<div class="menu-container">
+
+<div class="menu-card">
+<img src="snack.jpg">
+<h3>SNACKS</h3>
+<a href="snack.html"><button>EXPLORE</button></a>
+</div>
+
+<div class="menu-card">
+<img src="chaat.jpg">
+<h3>CHAAT</h3>
+<a href="chaat.html"><button>EXPLORE</button></a>
+</div>
+
+<div class="menu-card">
+<img src="dessert.jpg">
+<h3>DESSERT & MILKSHAKE</h3>
+<a href="dessert.html"><button>EXPLORE</button></a>
+</div>
+
+<div class="menu-card">
+<img src="drink.jpg">
+<h3>DRINKS</h3>
+<a href="drink.html"><button>EXPLORE</button></a>
+</div>
+
+</div>
+
+<script>
+
+/* ✨ CURSOR GLOW FOLLOW */
+const glow = document.querySelector(".cursor-glow");
+
+document.addEventListener("mousemove", (e)=>{
+    glow.style.left = e.clientX + "px";
+    glow.style.top = e.clientY + "px";
+});
+
+</script>
+
+</body>
+</html>

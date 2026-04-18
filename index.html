@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>The Olive Nest</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<!-- LOGOUT NOTIFICATION -->
+<div id="logoutMsg" style="
+    display:none;
+    position:fixed;
+    top:20px;
+    right:20px;
+    background:black;
+    color:gold;
+    padding:12px 20px;
+    border-radius:10px;
+    font-weight:bold;
+    box-shadow:0 0 10px gold;
+    z-index:9999;
+">
+    Logged out successfully!
+</div>
+
+<div class="cursor-glow"></div>
+<div class="sparkle-bg" id="sparkle"></div>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="logo">The<span>Olive</span>Nest</div>
+
+    <nav class="nav-links">
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="cart.html">Cart</a>
+
+        <a href="javascript:void(0)" id="userBtn" class="login-btn" onclick="openModal('loginModal')">
+            Login
+        </a>
+
+        <button id="logoutBtn" onclick="logout()" style="display:none;">
+            Logout
+        </button>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-image">
+        <img src="burger.jpg">
+    </div>
+
+    <div class="hero-content">
+        <p class="hero-eyebrow">WELCOME</p>
+        <h1>YUMMY <em>FOODS</em></h1>
+
+        <p class="hero-desc">
+            Where every dish tells a story of taste, quality, and love for food.
+        </p>
+
+        <a href="menu.html" class="cta-btn">🍴View Menu---></a>
+    </div>
+</section>
+
+<!-- RECIPES -->
+<section class="recipes-section">
+    <div class="section-header">
+        <p class="section-eyebrow">Explore</p>
+        <h2>Our Recipes</h2>
+    </div>
+
+    <div class="recipes-grid">
+        <div class="recipe-card large-card">
+            <img src="pizza.jpg">
+            <div class="card-overlay">
+                <h2>Pizza</h2>
+                <p>Where Cheese Meets Perfection</p>
+            </div>
+        </div>
+
+        <div class="recipe-card">
+            <img src="fries.jpg">
+            <div class="card-overlay"><h3>Fries</h3></div>
+        </div>
+
+        <div class="recipe-card">
+            <img src="juice.jpg">
+            <div class="card-overlay"><h3>Fresh Juice</h3></div>
+        </div>
+
+        <div class="recipe-card">
+            <img src="icecream.jpg">
+            <div class="card-overlay"><h3>Ice Cream</h3></div>
+        </div>
+
+        <div class="recipe-card">
+            <img src="brownie.jpg">
+            <div class="card-overlay"><h3>Brownie</h3></div>
+        </div>
+    </div>
+</section>
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('loginModal')">&times;</span>
+
+        <h2>Login</h2>
+
+        <form onsubmit="handleLogin(event)">
+            <input type="email" id="loginEmail" placeholder="Email" required>
+            <input type="password" id="loginPassword" placeholder="Password" required>
+            <button class="primary-btn">Login</button>
+        </form>
+
+        <p>Don't have an account? 
+            <span class="blue-link" onclick="switchToSignup()">Sign up</span>
+        </p>
+    </div>
+</div>
+
+<!-- SIGNUP MODAL -->
+<div class="modal" id="signupModal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('signupModal')">&times;</span>
+
+        <h2>Sign Up</h2>
+
+        <form onsubmit="handleSignup(event)">
+            <input type="text" id="signupName" placeholder="Name" required>
+            <input type="email" id="signupEmail" placeholder="Email" required>
+            <input type="password" id="signupPassword" placeholder="Password" required>
+            <input type="text" id="signupAddress" placeholder="Address" required>
+            <button class="primary-btn">Sign Up</button>
+        </form>
+    </div>
+</div>
+
+<script>
+function openModal(id) {
+    document.getElementById(id).style.display = "flex";
+}
+
+function closeModal(id) {
+    document.getElementById(id).style.display = "none";
+}
+
+function switchToSignup() {
+    closeModal('loginModal');
+    openModal('signupModal');
+}
+
+window.onload = function () {
+    let user = JSON.parse(localStorage.getItem("user"));
+
+    if (user) {
+        document.getElementById("userBtn").innerText = "Hi " + user.name;
+        document.getElementById("logoutBtn").style.display = "inline-block";
+    }
+};
+
+function handleSignup(e) {
+    e.preventDefault();
+
+    let name = document.getElementById("signupName").value;
+    let email = document.getElementById("signupEmail").value;
+    let password = document.getElementById("signupPassword").value;
+    let address = document.getElementById("signupAddress").value;
+
+    // ✅ UPDATED PASSWORD VALIDATION (min 6 chars + number + special char)
+    let strongPassword = /^(?=.*[0-9])(?=.*[!@#$%^&*]).{6,}$/;
+
+    if (!strongPassword.test(password)) {
+        alert("Password must be at least 6 characters and include a number & special character");
+        return;
+    }
+
+    let user = { name, email, password, address };
+    localStorage.setItem("user", JSON.stringify(user));
+
+    alert("Signup successful!");
+    closeModal('signupModal');
+}
+
+function handleLogin(e) {
+    e.preventDefault();
+
+    let email = document.getElementById("loginEmail").value;
+    let password = document.getElementById("loginPassword").value;
+
+    let user = JSON.parse(localStorage.getItem("user"));
+
+    if (user && email === user.email && password === user.password) {
+        document.getElementById("userBtn").innerText = "Hi " + user.name;
+        document.getElementById("logoutBtn").style.display = "inline-block";
+        closeModal('loginModal');
+    } else {
+        alert("Invalid credentials");
+    }
+}
+
+function logout() {
+    localStorage.removeItem("user");
+
+    document.getElementById("userBtn").innerText = "Login";
+    document.getElementById("logoutBtn").style.display = "none";
+
+    let msg = document.getElementById("logoutMsg");
+    msg.style.display = "block";
+
+    setTimeout(() => {
+        msg.style.display = "none";
+    }, 3000);
+}
+
+window.addEventListener("load", function(){
+    const sparkleContainer = document.getElementById("sparkle");
+
+    for(let i=0;i<40;i++){
+        let s = document.createElement("div");
+        s.classList.add("sparkle");
+
+        s.style.left = Math.random()*100 + "%";
+        s.style.top = Math.random()*100 + "%";
+        s.style.animationDuration = (2 + Math.random()*3) + "s";
+        s.style.animationDelay = Math.random()*2 + "s";
+
+        sparkleContainer.appendChild(s);
+    }
+});
+
+const glow = document.querySelector(".cursor-glow");
+
+document.addEventListener("mousemove", (e)=>{
+    glow.style.left = e.clientX + "px";
+    glow.style.top = e.clientY + "px";
+});
+</script>
+
+</body>
+</html>

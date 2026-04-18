@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>BerryLush Style Slider</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+}
+
+/* Navbar */
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 40px;
+background:white;
+box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+.logo{
+font-size:22px;
+font-weight:bold;
+color:#c48a2c;
+}
+
+.menu a{
+margin:0 15px;
+text-decoration:none;
+color:black;
+font-weight:500;
+}
+
+/* Slider */
+
+.slider{
+width:100%;
+height:500px;
+overflow:hidden;
+}
+
+.slides{
+display:flex;
+width:300%;
+height:500px;
+animation:slide 12s infinite;
+}
+
+.slides img{
+width:100%;
+height:500px;
+object-fit:cover;
+}
+
+/* Animation */
+
+@keyframes slide{
+
+0%{transform:translateX(0);}
+30%{transform:translateX(0);}
+
+35%{transform:translateX(-100%);}
+65%{transform:translateX(-100%);}
+
+70%{transform:translateX(-200%);}
+100%{transform:translateX(-200%);}
+
+}
+
+/* Text over image */
+
+.caption{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+color:white;
+font-size:40px;
+font-weight:bold;
+}
+
+.container{
+position:relative;
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="navbar">
+
+<div class="logo">BerryLush</div>
+
+<div class="menu">
+<a href="#">Home</a>
+<a href="#">New Arrival</a>
+<a href="#">Sale</a>
+<a href="#">Accessories</a>
+</div>
+
+</div>
+
+
+<div class="container">
+
+<div class="slider">
+
+<div class="slides">
+
+<img src="C:\Users\ASMI\Desktop\capstone project\saree.jpg">
+
+<img src="C:\Users\ASMI\Desktop\capstone project\dress 2.jpg">
+
+<img src="C:\Users\ASMI\Desktop\capstone project\dress 1.jpg">
+
+</div>
+
+</div>
+
+<div class="caption">New Drops</div>
+
+</div>
+
+</body>
+</html>

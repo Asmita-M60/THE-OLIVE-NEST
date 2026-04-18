@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>dessert</title>
+
+<style>
+
+body{
+font-family:Arial;
+background-color:#f5efe6;
+text-align:center;
+}
+
+h1{
+margin-top:40px;
+font-size:40px;
+}
+
+/* ✅ SAME GO TO CART BUTTON */
+.top-cart{
+position:fixed;
+top:20px;
+right:30px;
+z-index:1000;
+}
+
+.top-cart a{
+text-decoration:none;
+background:linear-gradient(135deg,#c9622f,#e07a45);
+color:white;
+padding:10px 18px;
+border-radius:30px;
+font-size:15px;
+font-weight:bold;
+display:flex;
+align-items:center;
+gap:8px;
+box-shadow:0 4px 12px rgba(0,0,0,0.2);
+transition:all 0.3s ease;
+}
+
+.top-cart a:hover{
+transform:scale(1.08);
+box-shadow:0 6px 18px rgba(0,0,0,0.3);
+background:linear-gradient(135deg,#e07a45,#c9622f);
+}
+
+.top-cart a:hover span{
+transform:rotate(-10deg);
+}
+
+/* MENU */
+.menu-container{
+display:grid;
+grid-template-columns: repeat(4, 1fr); 
+gap:40px;
+margin-top:40px;
+justify-items:center;
+}
+
+.menu-card{
+width:220px;
+transition:transform 0.3s;
+}
+
+.menu-card img{
+width:220px;
+height:220px;
+border-radius:20px;
+object-fit:cover;
+}
+
+.menu-card h3{
+margin-top:10px;
+}
+
+.menu-card:hover{
+transform:scale(1.08);
+}
+
+/* BUTTONS */
+button{
+background:green;
+border:none;
+padding:8px 14px;
+border-radius:50%;
+color:white;
+cursor:pointer;
+margin:5px;
+font-size:16px;
+width:40px;
+height:40px;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+}
+
+button:hover{
+background:lightgreen;
+}
+
+.price{
+font-weight:bold;
+margin-top:5px;
+}
+
+/* 🔔 Toast */
+#toast{
+position:fixed;
+bottom:20px;
+right:20px;
+background:black;
+color:white;
+padding:10px 20px;
+border-radius:8px;
+opacity:0;
+transition:opacity 0.5s;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ✅ SAME FLOATING CART BUTTON -->
+<div class="top-cart">
+    <a href="cart.html">
+        <span>🛒</span> Go to Cart
+    </a>
+</div>
+
+<h1>DESSERT</h1>
+
+<div id="toast"></div>
+
+<div class="menu-container" id="menu"></div>
+
+<script>
+
+const items = [
+{name:"CHOCOLATE", price:100, img:"chocolate.jpg"},
+{name:"VANILLA", price:85, img:"vanilla.jpg"},
+{name:"BLACK CURRENT", price:105, img:"blackberry.jpg"},
+{name:"BUTTERSCOTCH", price:90, img:"butterscotch.jpg"},
+{name:"STRAWBERRY", price:100, img:"strawberry.jpg"},
+{name:"MANGO", price:95, img:"mango.jpg"},
+{name:"PISTACHIO", price:120, img:"Pistachio.jpg"},
+{name:"BLUEBERRY", price:110, img:"berry.jpg"},
+{name:"DONUT", price:120, img:"donut.jpg"},
+{name:"CUPCAKE", price:110, img:"cupcake.jpg"},
+{name:"BROWNIE", price:130, img:"brownie 1.jpg"},
+{name:"CHOCOLATE MILKSHAKE", price:120, img:"choc milk.jpg"},
+{name:"OREO MILKSHAKE", price:130, img:"oreo milk.jpg"},
+{name:"STRAWBERRY MILKSHAKE", price:120, img:"strawberry milk.jpg"},
+{name:"TIRAMISU", price:190, img:"tiramisu.jpg"},
+{name:"CHOCOLATE CHEESECAKE", price:170, img:"chocolate cheese.jpg"},
+{name:"MOUSSE", price:150, img:"mousse.jpg"}
+];
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+window.onload = function(){
+    const container = document.getElementById("menu");
+
+    items.forEach((item,index)=>{
+        container.innerHTML += `
+        <div class="menu-card">
+            <img src="${item.img}">
+            <h3>${item.name}</h3>
+            <div class="price">₹${item.price}</div>
+
+            <div>
+                <button onclick="removeItem(${index})">−</button>
+                <span id="qty-${index}">0</span>
+                <button onclick="addItem(${index})">+</button>
+            </div>
+        </div>`;
+    });
+
+    cart.forEach(cartItem => {
+        let index = items.findIndex(i => i.name === cartItem.name);
+        if(index !== -1){
+            document.getElementById("qty-" + index).innerText = cartItem.qty;
+        }
+    });
+};
+
+/* Toast */
+function showToast(message){
+    const toast = document.getElementById("toast");
+    toast.innerText = message;
+    toast.style.opacity = 1;
+
+    setTimeout(()=> toast.style.opacity = 0, 2000);
+}
+
+/* Add */
+function addItem(i){
+    let found = cart.find(c => c.name === items[i].name);
+
+    if(found){
+        found.qty++;
+    } else {
+        cart.push({...items[i], qty:1});
+    }
+
+    let qtyElement = document.getElementById("qty-" + i);
+    let current = parseInt(qtyElement.innerText);
+    qtyElement.innerText = current + 1;
+
+    saveCart();
+    showToast(items[i].name + " added to cart 🍰");
+}
+
+/* Remove */
+function removeItem(i){
+    let found = cart.find(c => c.name === items[i].name);
+
+    if(found){
+        found.qty--;
+
+        let qtyElement = document.getElementById("qty-" + i);
+        let current = parseInt(qtyElement.innerText);
+
+        if(current > 0){
+            qtyElement.innerText = current - 1;
+        }
+
+        if(found.qty <= 0){
+            cart = cart.filter(c => c.name !== items[i].name);
+        }
+    }
+
+    saveCart();
+}
+
+/* Save */
+function saveCart(){
+    localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+</script>
+
+</body>
+</html>
